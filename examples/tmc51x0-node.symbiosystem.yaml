@@ -1,0 +1,137 @@
+# Illustrative draft only. No schema is frozen yet.
+schema_version: 0.1
+
+board:
+  name: tmc51x0-node
+  role: first_driver_validation_board
+  status: concept
+
+subject:
+  description: STM32 plus TMC5130/TMC5160 driver test circuits
+  mcu:
+    family: stm32
+    firmware_project: TMC51X0 Arduino library validation
+  devices:
+    - type: TMC5130
+      interfaces: [spi, uart]
+    - type: TMC5160
+      interfaces: [spi, uart]
+
+symbionts:
+  supervisor:
+    type: rp2354b
+    placement: onboard_preferred
+    roles:
+      - swd
+      - reset
+      - boot_control
+      - uart_bridge
+      - board_identity
+      - recovery
+  instrument:
+    type: adalm2000
+    connection: InstrumentPort-40
+    roles:
+      - digital_capture
+      - digital_pattern
+      - analog_in
+      - analog_out
+      - triggers
+
+connectors:
+  instrument:
+    profile: InstrumentPort-40
+    purpose: M2K measurement and stimulus
+  debug:
+    profile: DebugPort-10
+    purpose: optional external supervisor/debug attachment
+    required: false
+
+signals:
+  spi_sck:
+    provider: instrument
+    port_signal: DIG2
+    direction: observe
+  spi_mosi:
+    provider: instrument
+    port_signal: DIG3
+    direction: observe
+  spi_miso:
+    provider: instrument
+    port_signal: DIG4
+    direction: observe
+  spi_cs0:
+    provider: instrument
+    port_signal: DIG5
+    direction: observe
+  spi_cs1:
+    provider: instrument
+    port_signal: DIG6
+    direction: observe
+  tmc_uart0_tx:
+    provider: instrument
+    port_signal: DIG7
+    direction: observe
+  tmc_uart0_rx:
+    provider: instrument
+    port_signal: DIG8
+    direction: observe
+  tmc_uart1_tx:
+    provider: instrument
+    port_signal: DIG9
+    direction: observe
+  tmc_uart1_rx:
+    provider: instrument
+    port_signal: DIG10
+    direction: observe
+  step0:
+    provider: instrument
+    port_signal: DIG11
+    direction: observe
+  dir0:
+    provider: instrument
+    port_signal: DIG12
+    direction: observe
+  diag0:
+    provider: instrument
+    port_signal: DIG13
+    direction: observe
+  diag1:
+    provider: instrument
+    port_signal: DIG14
+    direction: observe
+  firmware_marker:
+    provider: instrument
+    port_signal: DIG15
+    direction: observe
+
+capabilities:
+  flash_subject_firmware:
+    provider: supervisor
+    mode: development
+    effects:
+      - modifies_subject_flash
+      - resets_subject
+  capture_spi_transaction:
+    provider: instrument
+    mode: development
+    effects: []
+  capture_uart_transaction:
+    provider: instrument
+    mode: development
+    effects: []
+  run_driver_validation:
+    provider: host
+    mode: development
+    evidence:
+      - firmware_log
+      - instrument_capture
+      - supervisor_status
+
+safety:
+  default_mode: development
+  observe_only_for_formal_experiment: true
+  notes:
+    - M2K user supplies are not primary DUT power.
+    - Supervisor recovery path should not depend on InstrumentPort-40.
+
