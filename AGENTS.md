@@ -60,7 +60,8 @@ Do not modify those repositories unless explicitly asked.
 - Prefer small decision records and concrete board requirements over abstract
   platform design.
 - Keep pinout changes explicit and versioned.
-- Use existing Orb-Weaver KiCad library conventions when hardware work starts.
+- Use SymbioSystem KiCad library conventions when hardware work starts. These
+  may be derived from the older Orb-Weaver libraries, but active board files
+  should use SymbioSystem names and paths.
 - If creating KiCad projects, use the existing `kicad-libs` and
   `guix-agent-tools` workflows rather than inventing new setup machinery.
-

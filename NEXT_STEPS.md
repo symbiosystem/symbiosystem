@@ -7,7 +7,10 @@
    `docs/connector-profiles.md`.
 3. Decide whether the first `TMC51x0` board is definitely a `SymbioNode`
    with an on-board `RP2354B` Supervisor.
-4. Convert the first-use-case notes into a board requirements document for the
+4. Fork or create `symbiosystem-kicad-libs` before starting any SymbioSystem
+   PCB work, and remove active Orb-Weaver naming from library tables, package
+   names, environment variables, and generated project templates.
+5. Convert the first-use-case notes into a board requirements document for the
    first KiCad project.
 
 ## First Hardware Decisions
@@ -42,4 +45,3 @@ The first vertical slice succeeds if:
 - captured traces help verify or debug the `TMC51X0` Arduino driver
 - a short simulated experiment produces enough useful evidence to judge whether
   agent monitoring is worth expanding
-

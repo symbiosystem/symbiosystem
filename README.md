@@ -1,7 +1,7 @@
 # SymbioSystem
 
-SymbioSystem is an Orb-Weaver project for giving software agents practical,
-recoverable, and measurable access to custom scientific electronics.
+SymbioSystem gives software agents practical, recoverable, and measurable
+access to custom scientific electronics.
 
 The project starts small. The first target is not a universal instrument or a
 general lab-control framework. The first target is a board-level development
@@ -39,8 +39,9 @@ The first useful result should be a complete vertical slice:
 ## Repository Purpose
 
 This repository is the new starting point for decisions, vocabulary, and early
-development planning. Older `code-to-copper` repositories remain useful as
-history and may be deprecated later.
+development planning. Older `code-to-copper` and Orb-Weaver repositories remain
+useful as history, but active SymbioSystem hardware and software should be able
+to stand on their own without live references to those projects.
 
 Keep this repository focused on:
 
@@ -64,6 +65,7 @@ matter.
 - [docs/connector-profiles.md](./docs/connector-profiles.md) - `InstrumentPort-40`, `DebugPort-10`, and future `SymbioPort-50`
 - [docs/first-use-cases.md](./docs/first-use-cases.md) - first TMC board and first real rig board
 - [docs/repository-plan.md](./docs/repository-plan.md) - repo naming and growth plan
+- [docs/repository-migration.md](./docs/repository-migration.md) - migration policy for older repos
 - [examples/tmc51x0-node.symbiosystem.yaml](./examples/tmc51x0-node.symbiosystem.yaml) - illustrative manifest sketch
 
 ## Current Position
@@ -76,4 +78,3 @@ Subject PCB when board area and cost allow it.
 `SymbioPort-50` is reserved as a future logical combination of
 `InstrumentPort-40` plus `DebugPort-10`. Do not design the first board around
 the 50-pin connector unless the board cannot afford an on-board Supervisor.
-
